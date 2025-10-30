@@ -1,6 +1,6 @@
 package db
 
-import "go_giftstore2/models"
+import "go_giftstore2/app/models"
 
 type UserStore interface {
     GetUserByID(id int) models.User

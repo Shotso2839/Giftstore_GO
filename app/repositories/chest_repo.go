@@ -3,8 +3,8 @@ package repositories
 import (
     "context"
     "time"
-    "go_giftstore2/db"
-    "go_giftstore2/models"
+    "go_giftstore2/app/db"
+    "go_giftstore2/app/models"
     "go.mongodb.org/mongo-driver/bson"
     "go.mongodb.org/mongo-driver/mongo"
 )

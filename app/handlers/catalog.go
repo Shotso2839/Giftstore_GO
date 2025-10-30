@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"time"
 
-	"go_giftstore2/db"
-	"go_giftstore2/repositories"
+    "go_giftstore2/app/db"
+    "go_giftstore2/app/repositories"
 	"github.com/go-chi/chi/v5"
 )
 

@@ -8,8 +8,8 @@ import (
     "os"
     "time"
 
-    "go_giftstore2/db"
-    "go_giftstore2/handlers"
+    "go_giftstore2/app/db"
+    "go_giftstore2/app/handlers"
     "github.com/go-chi/chi/v5"
     "github.com/go-chi/chi/v5/middleware"
     "go.mongodb.org/mongo-driver/mongo"

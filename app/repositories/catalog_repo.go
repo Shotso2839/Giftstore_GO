@@ -2,7 +2,7 @@ package repositories
 
 import (
 	"context"
-	"go_giftstore2/db"
+    "go_giftstore2/app/db"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )

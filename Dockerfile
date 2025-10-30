@@ -5,7 +5,7 @@ COPY go.mod .
 COPY go.sum .
 RUN go mod download
 COPY . .
-RUN go build -o giftstore-mvp main.go
+RUN go build -o giftstore-mvp ./app/main.go
 
 FROM alpine:latest
 WORKDIR /app
