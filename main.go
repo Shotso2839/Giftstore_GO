@@ -51,6 +51,8 @@ func main() {
 
 	r.Mount("/user", handlers.UserRoutes(mongoStore))
 	r.Mount("/gift", handlers.GiftRoutes(mongoStore))
+	r.Mount("/admin", handlers.AdminRoutes(mongoStore))
+	r.Mount("/catalog", handlers.CatalogRoutes(mongoStore))
 	// TODO: по аналогии сделать giftRoutes, serviceRoutes и другие
 
     port := os.Getenv("PORT")
