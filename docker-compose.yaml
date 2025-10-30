@@ -1,0 +1,71 @@
+version: '3.9'
+
+services:
+  go_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go_giftstore2_api
+    working_dir: /app
+    volumes:
+      - ./static:/app/static
+    ports:
+      - "8000:8080"
+    environment:
+      - PORT=8080
+      - MONGO_URI=mongodb://giftadmin:giftpass@mongo:27017/giftDB?authSource=admin
+      - POSTGRES_USER=giftuser
+      - POSTGRES_PASSWORD=giftpass
+      - POSTGRES_DB=giftdb
+      - REDIS_HOST=redis
+    restart: unless-stopped
+    depends_on:
+      - mongo
+      - postgres
+      - redis
+    networks:
+      - backend_net
+
+  
+  mongo:
+    image: mongo:7-jammy
+    container_name: go_giftstore2_mongo
+    ports: ["27018:27017"]
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=giftadmin
+      - MONGO_INITDB_ROOT_PASSWORD=giftpass
+    restart: unless-stopped
+    networks:
+      - backend_net
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: go_giftstore2_postgres
+    ports: ["5433:5432"]
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=giftuser
+      - POSTGRES_PASSWORD=giftpass
+      - POSTGRES_DB=giftdb
+    restart: unless-stopped
+    networks:
+      - backend_net
+
+  redis:
+    image: redis:7.0
+    container_name: go_giftstore2_redis
+    ports: ["6380:6379"]
+    restart: unless-stopped
+    networks:
+      - backend_net
+
+volumes:
+  mongo_data:
+  pg_data:
+
+networks:
+  backend_net:
+    driver: bridge

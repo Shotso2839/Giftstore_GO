@@ -37,6 +37,15 @@ func main() {
 		w.Write([]byte(`{"status":"ok"}`))
 	})
 
+	// Статика: /static/* -> ./static
+	r.Handle("/static/*", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	// Опционально: корневой ответ
+	r.Get("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(`{"service":"go-giftstore2","endpoints":["/ping","/static/*","/user/*"]}`))
+	})
+
 	r.Mount("/user", handlers.UserRoutes(mongoStore))
 	// TODO: по аналогии сделать giftRoutes, serviceRoutes и другие
 

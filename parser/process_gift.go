@@ -1,8 +1,9 @@
-package main
+package parser
 
 import (
+	"encoding/json"
 	"fmt"
-	"os"
+	"net/http"
 	"path/filepath"
 	"strings"
 )
