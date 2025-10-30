@@ -13,7 +13,7 @@ services:
       - "8000:8080"
     environment:
       - PORT=8080
-      - MONGO_URI=mongodb://giftadmin:giftpass@mongo:27017/giftDB?authSource=admin
+      - MONGO_URI=mongodb://giftadmin:giftpass@mongo:27017/?authSource=admin
       - POSTGRES_USER=giftuser
       - POSTGRES_PASSWORD=giftpass
       - POSTGRES_DB=giftdb

@@ -3,7 +3,7 @@ package db
 import "go_giftstore2/models"
 
 type UserStore interface {
-	GetUserByID(id string) models.User
+    GetUserByID(id int) models.User
 }
 
 type GiftStore interface {
@@ -12,7 +12,7 @@ type GiftStore interface {
 
 type MockUserStore struct{}
 
-func (m *MockUserStore) GetUserByID(id string) models.User {
+func (m *MockUserStore) GetUserByID(id int) models.User {
 	return models.User{
 		ID: id,
 		Username: "mockuser",

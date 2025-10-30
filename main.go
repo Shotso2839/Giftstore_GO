@@ -1,18 +1,19 @@
 package main
 
 import (
-	"context"
-	"fmt"
-	"log"
-	"net/http"
-	"os"
-	"time"
+    "context"
+    "fmt"
+    "log"
+    "net/http"
+    "os"
+    "time"
 
-	"go_giftstore2/db"
-	"go_giftstore2/handlers"
-	"github.com/go-chi/chi/v5"
-	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
+    "go_giftstore2/db"
+    "go_giftstore2/handlers"
+    "github.com/go-chi/chi/v5"
+    "github.com/go-chi/chi/v5/middleware"
+    "go.mongodb.org/mongo-driver/mongo"
+    "go.mongodb.org/mongo-driver/mongo/options"
 )
 
 func main() {
@@ -30,7 +31,9 @@ func main() {
 	mongoStore := db.NewMongoStore(client, "giftData")
 	fmt.Println("Mongo connected!")
 
-	r := chi.NewRouter()
+    r := chi.NewRouter()
+    // Redirect /path/ -> /path to avoid 404 on trailing slash
+    r.Use(middleware.RedirectSlashes)
 
 	r.Get("/ping", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -47,8 +50,13 @@ func main() {
 	})
 
 	r.Mount("/user", handlers.UserRoutes(mongoStore))
+	r.Mount("/gift", handlers.GiftRoutes(mongoStore))
 	// TODO: по аналогии сделать giftRoutes, serviceRoutes и другие
 
-	log.Println("Server start :8080")
-	http.ListenAndServe(":8080", r)
+    port := os.Getenv("PORT")
+    if port == "" {
+        port = "8080"
+    }
+    log.Println("Server start :" + port)
+    http.ListenAndServe(":"+port, r)
 }

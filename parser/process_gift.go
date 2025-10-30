@@ -1,6 +1,7 @@
 package parser
 
 import (
+    "context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -8,7 +9,8 @@ import (
 	"strings"
 )
 
-func processGift(giftID, giftName string) (GiftResult, error) {
+// ProcessGift парсит один подарок и при наличии saver пишет запись в каталог БД
+func ProcessGift(ctx context.Context, saver CatalogSaver, giftID, giftName string) (GiftResult, error) {
 	giftDir := filepath.Join(StaticDir, slugify(giftName))
 	if err := ensureDir(giftDir); err != nil {return GiftResult{}, err}
 
@@ -31,6 +33,11 @@ func processGift(giftID, giftName string) (GiftResult, error) {
 	}
 	if usedVariant == "" {usedVariant = variants[0]}
 	result.GiftInfo = giftInfo
+
+    // upsert в каталог (минимальная запись), если передан saver
+    if saver != nil {
+        _ = saver.UpsertCatalogGift(ctx, giftID, giftName)
+    }
 
 	// Models
 	modelsList, modelsVariant := fetchListWithVariants("models", variants)
@@ -115,7 +122,7 @@ func processGift(giftID, giftName string) (GiftResult, error) {
 	result.BackdropsQ = giftName
 	_ = saveJSON(filepath.Join(giftDir, "info.json"), result)
 	result.Paths["info_json"] = filepath.Join(giftDir, "info.json")
-	return result, nil
+    return result, nil
 }
 
 // вспомогательные:
